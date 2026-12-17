@@ -761,7 +761,7 @@ export default function ShiftRosterPro() {
                                 <span className="shrink-0">{emp.id}</span>
                                 {emp.shift_team && <span className={`font-bold tracking-widest shrink-0 ${emp.shift_team === 'A' ? 'text-blue-400' : 'text-purple-400'}`}>S:{emp.shift_team}</span>}
                                 {emp.group_team && <span className="font-bold tracking-widest shrink-0 text-emerald-400">{emp.group_team}</span>}
-                                {emp.nickname && <span title={emp.nickname} className="font-sans font-semibold tracking-normal text-[10px] text-amber-300 truncate min-w-0">({emp.nickname})</span>}
+                                {emp.nickname && <span title={emp.nickname} className={`font-sans font-semibold tracking-normal text-[10px] text-amber-300 ${isCapturing ? 'whitespace-nowrap shrink-0' : 'truncate min-w-0'}`}>({emp.nickname})</span>}
                               </div>
                             </div>
                           </div>
