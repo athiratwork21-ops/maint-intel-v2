@@ -70,8 +70,8 @@ export default function ShiftRosterPro() {
   const [violations, setViolations] = useState<string[]>([]);
 
   const [editingEmp, setEditingEmp] = useState<any>(null);
-  const [editForm, setEditForm] = useState<{emp_id: string; name: string; phone: string; line_name: string; photo_url: string; photo_file: File | null; photo_preview: string}>({ 
-    emp_id: '', name: '', phone: '', line_name: '', photo_url: '', photo_file: null, photo_preview: '',
+  const [editForm, setEditForm] = useState<{emp_id: string; name: string; nickname: string; phone: string; line_name: string; photo_url: string; photo_file: File | null; photo_preview: string}>({
+    emp_id: '', name: '', nickname: '', phone: '', line_name: '', photo_url: '', photo_file: null, photo_preview: '',
   });
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -333,6 +333,7 @@ export default function ShiftRosterPro() {
     setEditForm({
       emp_id: emp.id || '',
       name: emp.name || '',
+      nickname: emp.nickname || '',
       phone: emp.phone || '',
       line_name: emp.line_name || '',
       photo_url: emp.photo_url || '',
@@ -378,6 +379,7 @@ export default function ShiftRosterPro() {
         .update({
           id: editForm.emp_id,
           name: editForm.name,
+          nickname: editForm.nickname.trim() || null,
           phone: editForm.phone,
           line_name: editForm.line_name,
           photo_url: finalPhotoUrl
@@ -739,7 +741,7 @@ export default function ShiftRosterPro() {
                     <tr key={emp.id} className={`hover:bg-slate-800/50 transition-colors group ${isViolating ? 'bg-red-500/5' : ''}`}>
                       <td className="sticky left-0 z-20 w-[230px] min-w-[230px] max-w-[230px] bg-[#1e293b] p-1.5 px-2 text-xs text-slate-200 border-b border-r border-slate-700/50 bg-clip-padding">
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
                             <input type="checkbox" checked={selectedForExport.includes(emp.id)} onChange={() => handleToggleSelectEmp(emp.id)} className="w-4 h-4 rounded cursor-pointer accent-emerald-500 shrink-0" />
                             
                             <div className="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 shrink-0 shadow-sm overflow-hidden">
@@ -759,6 +761,7 @@ export default function ShiftRosterPro() {
                                 <span className="shrink-0">{emp.id}</span>
                                 {emp.shift_team && <span className={`font-bold tracking-widest shrink-0 ${emp.shift_team === 'A' ? 'text-blue-400' : 'text-purple-400'}`}>S:{emp.shift_team}</span>}
                                 {emp.group_team && <span className="font-bold tracking-widest shrink-0 text-emerald-400">{emp.group_team}</span>}
+                                {emp.nickname && <span title={emp.nickname} className="font-sans font-semibold tracking-normal text-[10px] text-amber-300 truncate min-w-0">({emp.nickname})</span>}
                               </div>
                             </div>
                           </div>
@@ -855,6 +858,10 @@ export default function ShiftRosterPro() {
               <div>
                 <label className="block text-xs font-medium text-slate-400 mb-1">ชื่อ-สกุล</label>
                 <input type="text" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} className="w-full bg-[#0f172a] border border-slate-700 text-white text-sm rounded-lg px-3 py-2 outline-none focus:border-blue-500 transition-colors" />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-400 mb-1">ชื่อเล่น</label>
+                <input type="text" value={editForm.nickname} onChange={e => setEditForm({...editForm, nickname: e.target.value})} placeholder="เช่น แมน" className="w-full bg-[#0f172a] border border-slate-700 text-white text-sm rounded-lg px-3 py-2 outline-none focus:border-blue-500 transition-colors" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
